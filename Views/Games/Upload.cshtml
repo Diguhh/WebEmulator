@@ -1,0 +1,29 @@
+@{
+    ViewData["Title"] = "Carregar ROM";
+}
+
+<h1>Carregar ROM</h1>
+
+@if (!ViewData.ModelState.IsValid)
+{
+    <div class="notice text-danger">
+        @foreach (var err in ViewData.ModelState.SelectMany(kvp => kvp.Value!.Errors))
+        {
+            <div>@err.ErrorMessage</div>
+        }
+    </div>
+}
+
+<form asp-action="Upload" method="post" enctype="multipart/form-data">
+    @Html.AntiForgeryToken()
+    <div class="upload-box">
+        <p>Escolhe um ficheiro <strong>.gba</strong>, <strong>.gbc</strong> ou <strong>.gb</strong></p>
+        <input type="file" name="file" accept=".gba,.gbc,.gb" required />
+        <br />
+        <button type="submit" class="btn">Carregar</button>
+    </div>
+</form>
+
+<p style="margin-top:16px;">
+    <a asp-action="Index" class="btn btn-secondary">← Voltar à biblioteca</a>
+</p>

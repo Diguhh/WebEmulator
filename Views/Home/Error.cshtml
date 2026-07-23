@@ -1,0 +1,13 @@
+@model GbaWebEmulator.Controllers.ErrorViewModel
+@{
+    ViewData["Title"] = "Erro";
+}
+
+<h1 class="text-danger">Ocorreu um erro.</h1>
+
+@if (Model.ShowRequestId)
+{
+    <p><strong>Request ID:</strong> @Model.RequestId</p>
+}
+
+<a asp-controller="Games" asp-action="Index" class="btn">← Voltar</a>

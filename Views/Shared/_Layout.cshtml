@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - GBA Web Emulator</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" asp-controller="Games" asp-action="Index">🎮 GBA Web Emulator</a>
+        <nav>
+            <a asp-controller="Games" asp-action="Index">Biblioteca</a>
+            <a asp-controller="Games" asp-action="Upload">Carregar ROM</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        @if (TempData["Mensagem"] != null)
+        {
+            <div class="alert">@TempData["Mensagem"]</div>
+        }
+        @RenderBody()
+    </main>
+
+    <footer class="footer">
+        <p>
+            Usa apenas ROMs às quais tens direito legal (ex.: cartuchos originais que possuis).
+            Este projeto não fornece nem distribui jogos protegidos por direitos de autor.
+        </p>
+    </footer>
+
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,43 @@
+@model List<RomFile>
+@{
+    ViewData["Title"] = "Biblioteca";
+}
+
+<h1>A tua biblioteca</h1>
+
+<div class="notice">
+    ⚠️ Só deves carregar ROMs de jogos que possuis legalmente (por exemplo, um dump feito por ti
+    a partir de um cartucho original). Este site não inclui nem disponibiliza jogos protegidos
+    por direitos de autor.
+</div>
+
+@if (!Model.Any())
+{
+    <div class="empty">
+        <p>Ainda não tens nenhuma ROM carregada.</p>
+        <a class="btn" asp-action="Upload">Carregar a primeira ROM</a>
+    </div>
+}
+else
+{
+    <div class="actions" style="margin-bottom:20px;">
+        <a class="btn" asp-action="Upload">+ Carregar nova ROM</a>
+    </div>
+
+    foreach (var rom in Model)
+    {
+        <div class="card">
+            <div>
+                <h3>@rom.FileName</h3>
+                <span>@rom.SizeDisplay · carregado em @rom.UploadedAt.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</span>
+            </div>
+            <div class="actions">
+                <a class="btn" asp-action="Play" asp-route-fileName="@rom.FileName">▶ Jogar</a>
+                <form asp-action="Delete" method="post" onsubmit="return confirm('Remover @rom.FileName?');">
+                    <input type="hidden" name="fileName" value="@rom.FileName" />
+                    <button type="submit" class="btn btn-danger">Remover</button>
+                </form>
+            </div>
+        </div>
+    }
+}

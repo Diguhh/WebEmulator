@@ -1,0 +1,140 @@
+:root {
+    --bg: #14151a;
+    --panel: #1e2028;
+    --accent: #6c5ce7;
+    --accent-2: #00cec9;
+    --text: #eaeaf0;
+    --muted: #9a9ab0;
+    --danger: #ff6b6b;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+}
+
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 32px;
+    background: var(--panel);
+    border-bottom: 1px solid #2c2e3a;
+}
+
+.brand {
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: var(--text);
+    text-decoration: none;
+}
+
+.topbar nav a {
+    color: var(--muted);
+    text-decoration: none;
+    margin-left: 24px;
+    font-weight: 500;
+}
+
+.topbar nav a:hover { color: var(--accent-2); }
+
+.container {
+    max-width: 960px;
+    margin: 32px auto;
+    padding: 0 24px;
+}
+
+.alert {
+    background: #26314a;
+    border: 1px solid var(--accent-2);
+    color: var(--text);
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin-bottom: 24px;
+}
+
+.card {
+    background: var(--panel);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border: 1px solid #2c2e3a;
+}
+
+.card h3 { margin: 0 0 4px 0; }
+.card span { color: var(--muted); font-size: 0.85rem; }
+
+.btn {
+    display: inline-block;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn:hover { background: #5a4bd6; }
+.btn-danger { background: var(--danger); }
+.btn-danger:hover { background: #e05555; }
+.btn-secondary { background: #33354a; }
+
+.actions { display: flex; gap: 8px; }
+
+.upload-box {
+    background: var(--panel);
+    border: 2px dashed #3a3c4d;
+    border-radius: 12px;
+    padding: 40px;
+    text-align: center;
+}
+
+input[type=file] {
+    margin: 16px 0;
+    color: var(--text);
+}
+
+.notice {
+    background: #332a1a;
+    border: 1px solid #b5892f;
+    color: #f0d9a0;
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    margin-bottom: 24px;
+}
+
+.empty {
+    text-align: center;
+    color: var(--muted);
+    padding: 60px 0;
+}
+
+.player-wrap {
+    background: #000;
+    border-radius: 12px;
+    overflow: hidden;
+    padding: 8px;
+}
+
+#game { width: 100%; min-height: 500px; }
+
+.footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.8rem;
+    padding: 24px;
+    border-top: 1px solid #2c2e3a;
+    margin-top: 48px;
+}
+
+.text-danger { color: var(--danger); }

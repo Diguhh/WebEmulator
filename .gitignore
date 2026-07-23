@@ -1,0 +1,8 @@
+bin/
+obj/
+.vs/
+*.user
+
+# Não versionar as ROMs carregadas pelo utilizador
+wwwroot/roms/*
+!wwwroot/roms/.gitkeep

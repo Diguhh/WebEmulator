@@ -1,0 +1,27 @@
+@{
+    ViewData["Title"] = "A jogar: " + ViewBag.RomName;
+    string romUrl = ViewBag.RomUrl;
+}
+
+<h1>@ViewBag.RomName</h1>
+
+<div class="player-wrap">
+    <div id="game"></div>
+</div>
+
+<p style="margin-top:16px;">
+    <a asp-action="Index" class="btn btn-secondary">← Voltar à biblioteca</a>
+</p>
+
+@section Scripts {
+    <script>
+        // Configuração do EmulatorJS (biblioteca open-source, carregada via CDN oficial).
+        // O core "gba" corre o mGBA compilado para WebAssembly.
+        window.EJS_player = "#game";
+        window.EJS_core = "gba";
+        window.EJS_gameUrl = "@romUrl";
+        window.EJS_pathtodata = "https://cdn.emulatorjs.org/stable/data/";
+        window.EJS_startOnLoaded = true;
+    </script>
+    <script src="https://cdn.emulatorjs.org/stable/data/loader.js"></script>
+}
